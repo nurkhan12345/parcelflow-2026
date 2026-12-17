@@ -25,9 +25,7 @@ class ParcelService:
     def list_parcels(self) -> list[Parcel]:
         return self.storage.load()
 
-    def create(
-        self, name: str, weight: object, distance: object, tariff: str
-    ) -> Parcel:
+    def create(self, name: str, weight: object, distance: object, tariff: str) -> Parcel:
         kg, km = parse_number(weight), parse_number(distance)
         if not name.strip():
             raise ParcelError("Укажите получателя")
