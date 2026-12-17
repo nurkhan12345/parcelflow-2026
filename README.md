@@ -20,3 +20,6 @@ pytest
 | Макс. цикломатическая сложность (radon) | 27 | 5 |
 | Модулей с логикой | 1 | 5 |
 | Тестов | 0 | 19 |
+
+## CI
+GitHub Actions (`.github/workflows/ci.yml`) на каждый push и PR запускает Ruff и все тесты.
