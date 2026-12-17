@@ -1,0 +1,3 @@
+# ParcelFlow v1
+
+`pip install -r requirements.txt && uvicorn app:app`
