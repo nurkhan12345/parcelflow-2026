@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>ParcelFlow</title>
+<h1>ParcelFlow</h1>
+<input id="name" placeholder="Получатель"><input id="weight" type="number" placeholder="Вес, кг">
+<input id="distance" type="number" placeholder="Км">
+<select id="tariff"><option>standard</option><option>express</option><option>fragile</option><option>bulk</option></select>
+<button id="add">Создать</button><p id="msg"></p><ul id="list"></ul>
+<script>
+const el=id=>document.getElementById(id);
+async function send(url,body){const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+const d=await r.json();el('msg').textContent=d.error||'';load()}
+async function load(){const d=await (await fetch('/api/parcels')).json();el('list').replaceChildren(...d.map(p=>{
+const li=document.createElement('li');li.textContent=`#${p.id} ${p.name}: ${p.price} ₸ [${p.status}] `;
+for(const s of ['in_transit','delivered','cancelled']){const b=document.createElement('button');b.textContent=s;
+b.onclick=()=>send(`/api/parcels/${p.id}/status`,{status:s});li.append(b)}return li}))}
+el('add').onclick=()=>send('/api/parcels',{name:el('name').value,weight:el('weight').value,distance:el('distance').value,tariff:el('tariff').value});
+load()
+</script>
